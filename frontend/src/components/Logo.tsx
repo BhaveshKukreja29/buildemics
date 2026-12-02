@@ -7,7 +7,7 @@ export default function Logo() {
         B
       </span>
       <span>
-        Buildemics <span className="font-normal text-ink/50">Directory</span>
+        Buildemics <span className="hidden font-normal text-ink/50 sm:inline">Directory</span>
       </span>
     </Link>
   );

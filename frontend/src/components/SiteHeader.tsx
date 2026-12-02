@@ -26,7 +26,7 @@ export default function SiteHeader() {
   const link = (href: string, label: string) => (
     <Link
       href={href}
-      className={`rounded-lg px-3 py-1.5 text-sm transition-colors hover:bg-lavender ${
+      className={`rounded-lg px-2 py-1.5 text-sm whitespace-nowrap transition-colors hover:bg-lavender sm:px-3 ${
         pathname.startsWith(href) ? "text-spark" : "text-ink/70"
       }`}
     >
@@ -38,13 +38,13 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-ink/5 bg-chalk/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
         <Logo />
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-0.5 sm:gap-1">
           {user === undefined ? null : user ? (
             <>
               {link("/dashboard", "My profile")}
               {link("/settings", "Settings")}
               {user.is_admin && link("/admin", "Admin")}
-              <button onClick={logout} className="rounded-lg px-3 py-1.5 text-sm text-ink/70 hover:bg-lavender">
+              <button onClick={logout} className="rounded-lg px-2 py-1.5 text-sm whitespace-nowrap text-ink/70 hover:bg-lavender sm:px-3">
                 Log out
               </button>
             </>
