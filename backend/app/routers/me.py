@@ -12,7 +12,7 @@ from app.llm import GenerationError, generate_profile
 from app.models import User
 from app.profiles import CONTENT_FIELDS, make_slug, to_mine
 from app.ratelimit import generate_limiter
-from app.schemas import MyProfile, ProfileContent, ProfileUpdate, ToggleIn
+from app.schemas import HIDEABLE_FIELDS, MyProfile, ProfileContent, ProfileUpdate, ToggleIn
 
 router = APIRouter(prefix="/me", tags=["me"])
 
@@ -44,6 +44,18 @@ def update_profile(body: ProfileUpdate, user: User = Depends(current_user), db: 
 @router.put("/consent", response_model=MyProfile)
 def set_consent(body: ToggleIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
     user.profile.consent = body.value
+    db.commit()
+    return to_mine(user.profile)
+
+
+class PrivacyIn(BaseModel):
+    hidden_fields: list[str]
+
+
+@router.put("/privacy", response_model=MyProfile)
+def set_privacy(body: PrivacyIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    user.profile.hidden_fields = sorted(set(body.hidden_fields) & HIDEABLE_FIELDS)
+    refresh_embedding(user.profile)
     db.commit()
     return to_mine(user.profile)
 
