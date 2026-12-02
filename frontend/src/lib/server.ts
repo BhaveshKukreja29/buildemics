@@ -12,7 +12,7 @@ async function get<T>(path: string, { revalidate = 60, timeoutMs = 45000 }: Opti
   if (process.env.NEXT_PHASE === "phase-production-build") return null;
   try {
     const res = await fetch(`${API_URL}${path}`, {
-      next: { revalidate },
+      next: { revalidate, tags: ["profiles"] },
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) return null;

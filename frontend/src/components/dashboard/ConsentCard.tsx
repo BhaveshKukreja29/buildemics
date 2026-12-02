@@ -5,6 +5,7 @@ import { useState } from "react";
 import { api } from "@/lib/api";
 import type { MyProfile } from "@/lib/types";
 import { Card, ErrorText, Toggle } from "../ui";
+import { refreshPublicPages } from "@/app/actions";
 
 export default function ConsentCard({ profile, onChange }: { profile: MyProfile; onChange: (p: MyProfile) => void }) {
   const [saving, setSaving] = useState(false);
@@ -15,6 +16,7 @@ export default function ConsentCard({ profile, onChange }: { profile: MyProfile;
     setError("");
     try {
       onChange(await api<MyProfile>("/me/consent", { method: "PUT", body: JSON.stringify({ value }) }));
+      await refreshPublicPages();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not update consent");
     } finally {

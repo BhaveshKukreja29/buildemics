@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { backendReady } from "@/lib/wake";
 import { Card, ErrorText, inputClass, Toggle } from "./ui";
+import { refreshPublicPages } from "@/app/actions";
 
 type Row = {
   id: number;
@@ -32,6 +33,7 @@ export default function Admin() {
     setRows((rs) => rs!.map((r) => (r.id === row.id ? { ...r, is_featured: value } : r)));
     try {
       await api(`/admin/profiles/${row.id}/featured`, { method: "PUT", body: JSON.stringify({ value }) });
+      await refreshPublicPages();
     } catch (e) {
       setRows((rs) => rs!.map((r) => (r.id === row.id ? { ...r, is_featured: !value } : r)));
       setError(e instanceof Error ? e.message : "Could not update");

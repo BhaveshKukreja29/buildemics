@@ -12,6 +12,7 @@ import { Button, Card, ErrorText } from "../ui";
 import ConsentCard from "./ConsentCard";
 import ProfileEditor from "./ProfileEditor";
 import UploadCard from "./UploadCard";
+import { refreshPublicPages } from "@/app/actions";
 
 const CONTENT_KEYS = [
   "name", "headline", "school", "grade", "location", "contact_email",
@@ -72,6 +73,7 @@ export default function Dashboard() {
         body: JSON.stringify({ ...draft, hidden_fields: profile!.hidden_fields }),
       });
       setProfile(saved);
+      await refreshPublicPages();
       setDraft(pickContent(saved));
       setDirty(false);
       setFromAi(false);
@@ -90,6 +92,7 @@ export default function Dashboard() {
     setError("");
     try {
       setProfile(await api<MyProfile>("/me/publish", { method: "PUT", body: JSON.stringify({ value }) }));
+      await refreshPublicPages();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not update");
     } finally {

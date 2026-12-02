@@ -7,6 +7,7 @@ import type { HideableField, MyProfile, User } from "@/lib/types";
 import { backendReady } from "@/lib/wake";
 import ConsentCard from "./dashboard/ConsentCard";
 import { Button, Card, ErrorText, inputClass, Toggle } from "./ui";
+import { refreshPublicPages } from "@/app/actions";
 
 const FIELDS: { key: HideableField; label: string }[] = [
   { key: "school", label: "School name" },
@@ -39,6 +40,7 @@ export default function Settings() {
     setError("");
     try {
       setProfile(await fn());
+      await refreshPublicPages();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save");
     } finally {
