@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/students/[slug]">
   return {
     title: profile.name,
     description,
-    alternates: { canonical: `/students/${slug}` },
+    alternates: { canonical: `/students/${slug}`, types: { "text/markdown": `/students/${slug}.md` } },
     openGraph: { type: "profile", title: profile.name, description, url: `/students/${slug}` },
   };
 }
