@@ -1,0 +1,179 @@
+[
+  {
+    "name": "Aarav Sharma",
+    "featured": true,
+    "headline": "Grade 12 student modelling urban heat islands with satellite data",
+    "school": "The Shri Ram School",
+    "grade": "Grade 12",
+    "location": "Gurugram, India",
+    "bio": "Aarav studies how cities trap heat and who it hurts most. They use open satellite data to map surface temperatures across neighbourhoods and compare them with tree cover. Aarav wants to work on climate adaptation policy.",
+    "skills": ["Python", "Google Earth Engine", "GIS", "Pandas", "Data visualisation", "Scientific writing"],
+    "subjects": ["Climate Science", "Geography", "Data Science"],
+    "research": [
+      {"title": "Urban heat islands and green cover in Gurugram", "summary": "Mapped land surface temperature from Landsat 8 across 40 wards and found wards with under 10% tree cover ran up to 6°C hotter. Mentored by a PhD researcher in atmospheric science through Buildemics.", "field": "Climate Science", "year": "2026", "link": ""}
+    ],
+    "projects": [
+      {"title": "HeatMap Gurugram", "summary": "Interactive web map showing summer surface temperatures by ward, built for a local residents' group.", "tech": ["Leaflet", "JavaScript", "Python"], "link": ""}
+    ],
+    "links": [{"label": "GitHub", "url": "https://github.com/example-aarav"}]
+  },
+  {
+    "name": "Meera Iyer",
+    "featured": true,
+    "headline": "Grade 11 student studying sleep and memory in teenagers",
+    "school": "Kendriya Vidyalaya IIT Madras",
+    "grade": "Grade 11",
+    "location": "Chennai, India",
+    "bio": "Meera is curious about how sleep shapes learning. They ran a small study on screen time before bed and next-day recall among classmates. Meera enjoys statistics and wants to study cognitive neuroscience.",
+    "skills": ["Survey design", "R", "Statistics", "Literature review", "Scientific writing"],
+    "subjects": ["Neuroscience", "Psychology", "Biology"],
+    "research": [
+      {"title": "Screen time before bed and next-day memory recall", "summary": "Designed and ran a two-week study with 60 students measuring screen use and word-list recall. Found a moderate negative link between late screen time and recall scores. Completed with a PhD mentor in the Buildemics research programme.", "field": "Neuroscience", "year": "2026", "link": ""}
+    ],
+    "projects": [
+      {"title": "SleepLog", "summary": "Simple Google Forms and Sheets setup that students used to log sleep and screen time every morning.", "tech": ["Google Sheets", "Apps Script"], "link": ""}
+    ],
+    "links": []
+  },
+  {
+    "name": "Kabir Malhotra",
+    "featured": true,
+    "headline": "Grade 12 student using machine learning to detect crop disease",
+    "school": "Delhi Public School R.K. Puram",
+    "grade": "Grade 12",
+    "location": "New Delhi, India",
+    "bio": "Kabir builds machine learning tools for farmers. Their research trained an image model to spot wheat leaf rust from phone photos. Kabir likes turning research into apps people can actually use.",
+    "skills": ["Python", "PyTorch", "Computer vision", "Flutter", "Data labelling"],
+    "subjects": ["Machine Learning", "Agriculture", "Computer Science"],
+    "research": [
+      {"title": "Detecting wheat leaf rust from smartphone images", "summary": "Fine-tuned a small CNN on 3,000 labelled leaf photos and reached 91% accuracy on a held-out set. Studied how lighting changes affect predictions. Part of the Buildemics research programme.", "field": "Machine Learning", "year": "2025", "link": ""}
+    ],
+    "projects": [
+      {"title": "LeafCheck", "summary": "Offline Android app that runs the rust detection model on the phone and suggests next steps in Hindi.", "tech": ["Flutter", "TensorFlow Lite"], "link": ""},
+      {"title": "School robotics club website", "summary": "Built and maintains the club's site with event pages and a project gallery.", "tech": ["Next.js", "Tailwind CSS"], "link": ""}
+    ],
+    "links": [{"label": "GitHub", "url": "https://github.com/example-kabir"}]
+  },
+  {
+    "name": "Ananya Reddy",
+    "featured": true,
+    "headline": "Grade 10 student testing low-cost water filters for rural schools",
+    "school": "Oakridge International School",
+    "grade": "Grade 10",
+    "location": "Hyderabad, India",
+    "bio": "Ananya works on clean drinking water. They built and tested sand and charcoal filters and measured how well they remove bacteria and turbidity. Ananya hopes to study environmental engineering.",
+    "skills": ["Lab work", "Water quality testing", "Microbiology basics", "Excel", "Public speaking"],
+    "subjects": ["Environmental Science", "Chemistry", "Public Health"],
+    "research": [
+      {"title": "Low-cost biosand filters for school drinking water", "summary": "Compared three filter designs using turbidity and coliform tests on lake water. The best design cut turbidity by 85% for under ₹600. Mentored by a PhD researcher in environmental engineering through Buildemics.", "field": "Environmental Engineering", "year": "2026", "link": ""}
+    ],
+    "projects": [
+      {"title": "Clean Water Club", "summary": "Started a school club that tests water from nearby government schools and shares results with staff.", "tech": [], "link": ""}
+    ],
+    "links": []
+  },
+  {
+    "name": "Rohan Das",
+    "featured": false,
+    "headline": "Grade 11 student building autonomous line-following robots",
+    "school": "South Point School",
+    "grade": "Grade 11",
+    "location": "Kolkata, India",
+    "bio": "Rohan loves robotics and embedded systems. They design small robots from scratch and compete in regional robotics contests. Rohan is learning control theory to make their robots smoother.",
+    "skills": ["Arduino", "C++", "PID control", "3D printing", "Soldering", "CAD"],
+    "subjects": ["Robotics", "Physics", "Electronics"],
+    "research": [],
+    "projects": [
+      {"title": "SwiftLine", "summary": "Line-following robot with a tuned PID controller that placed 2nd at a state robotics meet.", "tech": ["Arduino", "C++", "Fusion 360"], "link": ""},
+      {"title": "Smart plant pot", "summary": "Soil moisture sensor that waters a plant automatically and logs data to a phone.", "tech": ["ESP32", "Blynk"], "link": ""}
+    ],
+    "links": [{"label": "GitHub", "url": "https://github.com/example-rohan"}]
+  },
+  {
+    "name": "Ishita Kapoor",
+    "featured": false,
+    "headline": "Grade 12 student researching microfinance and women-led small businesses",
+    "school": "Modern School Barakhamba Road",
+    "grade": "Grade 12",
+    "location": "New Delhi, India",
+    "bio": "Ishita is interested in development economics. They interviewed women who run small shops about how they use microloans. Ishita writes about economics for their school magazine.",
+    "skills": ["Interviews", "Qualitative analysis", "Excel", "Economics writing", "Stata basics"],
+    "subjects": ["Economics", "Sociology"],
+    "research": [
+      {"title": "How women shop owners use microloans", "summary": "Interviewed 25 women entrepreneurs in East Delhi and grouped how loans were used into stock, equipment and household needs. Wrote a 12-page report on repayment stress.", "field": "Economics", "year": "2026", "link": ""}
+    ],
+    "projects": [
+      {"title": "The Ledger", "summary": "Monthly student newsletter explaining economic news in plain language.", "tech": ["Substack"], "link": ""}
+    ],
+    "links": []
+  },
+  {
+    "name": "Arjun Nair",
+    "featured": false,
+    "headline": "Grade 10 student tracking variable stars with a backyard telescope",
+    "school": "Chinmaya Vidyalaya",
+    "grade": "Grade 10",
+    "location": "Kochi, India",
+    "bio": "Arjun is an amateur astronomer. They photograph variable stars from home and measure how their brightness changes. Arjun shares observations with an international amateur astronomy database.",
+    "skills": ["Astrophotography", "Photometry", "Python", "Astropy", "Data analysis"],
+    "subjects": ["Astronomy", "Physics"],
+    "research": [
+      {"title": "Light curve of the variable star Delta Cephei", "summary": "Collected 30 nights of images and built a light curve that matched the known 5.37 day period within 1%.", "field": "Astronomy", "year": "2025", "link": ""}
+    ],
+    "projects": [
+      {"title": "Night sky planner", "summary": "Python script that suggests the best targets to observe each night based on weather and moon phase.", "tech": ["Python", "Astropy"], "link": ""}
+    ],
+    "links": []
+  },
+  {
+    "name": "Sana Khan",
+    "featured": false,
+    "headline": "Grade 11 student building an app to help students manage exam stress",
+    "school": "St. Mary's School",
+    "grade": "Grade 11",
+    "location": "Mumbai, India",
+    "bio": "Sana builds apps around student wellbeing. Their app helps students plan study breaks and check in on their mood. Sana is interested in human-computer interaction and design.",
+    "skills": ["React Native", "JavaScript", "Figma", "UX research", "Firebase"],
+    "subjects": ["Computer Science", "Psychology", "Design"],
+    "research": [],
+    "projects": [
+      {"title": "Breather", "summary": "Mobile app with study timers, short breathing exercises and a weekly mood summary. Tested with 40 classmates.", "tech": ["React Native", "Firebase"], "link": ""},
+      {"title": "Portfolio site", "summary": "Personal site showing design case studies.", "tech": ["Figma", "HTML", "CSS"], "link": ""}
+    ],
+    "links": [{"label": "Portfolio", "url": "https://example.com/sana"}]
+  },
+  {
+    "name": "Vikram Joshi",
+    "featured": false,
+    "headline": "Grade 12 student exploring graph theory and puzzle design",
+    "school": "Bishop Cotton Boys' School",
+    "grade": "Grade 12",
+    "location": "Bengaluru, India",
+    "bio": "Vikram enjoys pure mathematics. They study graph colouring problems and design puzzles based on them. Vikram has competed in national maths olympiads.",
+    "skills": ["Proof writing", "LaTeX", "Python", "Combinatorics", "Problem solving"],
+    "subjects": ["Mathematics", "Computer Science"],
+    "research": [
+      {"title": "Colouring small planar graphs with list constraints", "summary": "Explored list colouring for planar graphs with up to 12 vertices and wrote a program to search for counterexamples to a classroom conjecture.", "field": "Mathematics", "year": "2026", "link": ""}
+    ],
+    "projects": [
+      {"title": "Graph puzzles", "summary": "Collection of 50 printable puzzles based on graph colouring, used by the school maths club.", "tech": ["LaTeX", "Python"], "link": ""}
+    ],
+    "links": []
+  },
+  {
+    "name": "Priya Menon",
+    "featured": false,
+    "headline": "Grade 9 student researching antibiotic resistance in kitchen bacteria",
+    "school": "National Public School Indiranagar",
+    "grade": "Grade 9",
+    "location": "Bengaluru, India",
+    "bio": "Priya is fascinated by microbes. They swabbed kitchen sponges at home and tested how bacteria grew around common antibiotic discs. Priya wants to study medicine and microbiology.",
+    "skills": ["Microbiology basics", "Lab safety", "Agar plating", "Scientific writing"],
+    "subjects": ["Biology", "Public Health"],
+    "research": [
+      {"title": "Antibiotic sensitivity of bacteria from kitchen sponges", "summary": "Grew bacteria from 10 household sponges and used disc diffusion to compare resistance to three antibiotics under teacher supervision.", "field": "Microbiology", "year": "2026", "link": ""}
+    ],
+    "projects": [],
+    "links": []
+  }
+]
