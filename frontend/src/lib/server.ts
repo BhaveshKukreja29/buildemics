@@ -1,0 +1,34 @@
+import "server-only";
+import type { DirectoryPage, Filters, PublicProfile } from "./types";
+
+export const API_URL = process.env.API_URL ?? "http://localhost:8000";
+export const SITE_URL = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+
+type Options = { revalidate?: number; timeoutMs?: number };
+
+// Server-side fetch to the backend. Returns null instead of throwing so pages can fall back.
+async function get<T>(path: string, { revalidate = 60, timeoutMs = 45000 }: Options = {}): Promise<T | null> {
+  try {
+    const res = await fetch(`${API_URL}${path}`, {
+      next: { revalidate },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+export const getProfile = (slug: string) => get<PublicProfile>(`/profiles/${encodeURIComponent(slug)}`);
+
+export const getAllProfiles = () => get<PublicProfile[]>("/directory/export", { revalidate: 300 });
+
+export const getDirectory = (query: string, timeoutMs: number) =>
+  get<DirectoryPage>(`/profiles?${query}`, { revalidate: 30, timeoutMs });
+
+export const getFilters = (timeoutMs: number) => get<Filters>("/directory/filters", { revalidate: 300, timeoutMs });
+
+export async function profileExists(slug: string) {
+  return (await getProfile(slug)) !== null;
+}
