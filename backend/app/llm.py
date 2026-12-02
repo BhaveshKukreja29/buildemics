@@ -27,7 +27,7 @@ Rules:
 - name: the student's full name, in normal capitalisation.
 - headline: one short line (max 12 words) on what they work on, e.g. "Grade 11 student researching air quality with low-cost sensors".
 - school: school name only. grade: like "Grade 11" (convert "Class 11", "11th", "Year 12" sensibly). location: city and country if given.
-- bio: 2 to 3 plain sentences in third person. Use the student's name or "they", never guess gender. No hype words.
+- bio: 2 to 3 plain sentences in third person. Use the student's name or "they", never guess gender. No hype words. Focus on their work and interests. Do not mention the school name, grade or city in the bio, students can hide those fields separately.
 - skills: up to 12 concrete skills (tools, languages, lab or research methods). Short names like "Python", "PCR", "Data analysis".
 - subjects: up to 5 academic areas, e.g. "Biology", "Climate Science", "Machine Learning".
 - research: academic or scientific research work, papers, mentored research programmes. Summarise each in 1 to 3 sentences, with field and year if known.
