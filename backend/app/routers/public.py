@@ -10,8 +10,11 @@ from app.schemas import DirectoryPage, PublicProfile
 
 router = APIRouter(tags=["public"])
 
-# Cosine distance below this counts as a semantic match. Tuned on the seed data.
-SEMANTIC_CUTOFF = 0.30
+# Semantic matches must be close to the best match and under a hard limit.
+# bge-small distances are bunched together, so a fixed cutoff alone lets noise in.
+# Both numbers were tuned by hand on the seed profiles.
+MAX_DISTANCE = 0.42
+BEST_MATCH_MARGIN = 0.05
 
 
 def shown(field: str):
@@ -61,7 +64,9 @@ def list_profiles(
             cast(Profile.projects, Text).ilike(like),
         )
         distance = Profile.embedding.cosine_distance(embed_query(q))
-        filters.append(or_(keyword, distance < SEMANTIC_CUTOFF))
+        best = db.scalar(select(func.min(distance)).where(*filters))
+        cutoff = min(MAX_DISTANCE, (best or 0) + BEST_MATCH_MARGIN)
+        filters.append(or_(keyword, distance < cutoff))
         order = [keyword.desc(), distance.asc()]
 
     total = db.scalar(select(func.count()).select_from(Profile).where(*filters))
