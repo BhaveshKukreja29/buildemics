@@ -36,7 +36,9 @@ export function startWakeCheck() {
 export function subscribe(listener: (s: Status) => void) {
   listeners.add(listener);
   listener(status);
-  return () => listeners.delete(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function backendReady() {

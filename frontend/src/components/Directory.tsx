@@ -132,7 +132,7 @@ export default function Directory({ initialQuery, initialPage, initialFilters }:
           </div>
         ) : (
           <div className={`transition-opacity duration-200 ${loading ? "opacity-50" : ""}`}>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
                 {page.items.map((card, i) => (
                   <motion.li
@@ -211,7 +211,7 @@ function Select({
 
 function SkeletonGrid() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: 6 }, (_, i) => (
         <li key={i} className="h-48 animate-pulse rounded-2xl border border-ink/5 bg-white" />
       ))}
