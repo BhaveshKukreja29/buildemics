@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     "A public directory of school students doing real research with PhD mentors at Buildemics. Browse their research, projects and skills.",
   openGraph: { siteName: "Buildemics Student Directory", type: "website" },
   twitter: { card: "summary_large_image" },
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": "llms.txt"},
+  }
 };
 
 export const viewport: Viewport = { themeColor: "#F1F5F6" };

@@ -28,7 +28,8 @@ A public directory of Buildemics students. Students sign up, give consent, uploa
 
 ## LLM indexing
 
-Asked for: server-rendered profile pages, clean URLs, `schema.org` Person in JSON-LD, `/sitemap.xml` and `/llms.txt`.
+Discovery: the sitemap is advertised in `robots.txt`, and `llms.txt` is served at the
+site root by convention.
 
 Also added:
 
