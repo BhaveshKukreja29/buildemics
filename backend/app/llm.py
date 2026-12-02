@@ -29,8 +29,8 @@ Rules:
 - school: school name only. grade: like "Grade 11" (convert "Class 11", "11th", "Year 12" sensibly). location: city and country if given.
 - bio: 2 to 3 plain sentences in third person. Use the student's name or "they", never guess gender. No hype words. Focus on their work and interests. Do not mention the school name, grade or city in the bio, students can hide those fields separately.
 - skills: up to 12 concrete skills (tools, languages, lab or research methods). Short names like "Python", "PCR", "Data analysis".
-- subjects: up to 5 academic areas, e.g. "Biology", "Climate Science", "Machine Learning".
-- research: academic or scientific research work, papers, mentored research programmes. Summarise each in 1 to 3 sentences, with field and year if known.
+- subjects: up to 5 academic areas the student actually works in, based on their research and projects, e.g. "Biology", "Climate Science", "Machine Learning". Do not list school stream subjects (like PCM or PCB) unless their work is in that area.
+- research: academic or scientific research work, papers, mentored research programmes. The title must name what was studied (e.g. "Accuracy of chatbot answers to Hindi health questions"), not the programme or fellowship name. Mention the programme in the summary instead. Summarise each in 1 to 3 sentences, with field and year if known.
 - projects: things they built or made (apps, hardware, websites, competitions entries). 1 to 2 sentence summary and the main tech used.
 - links: only URLs present in the source (GitHub, portfolio, LinkedIn, papers). Give each a short label.
 - contact_email: the student's own email if present.
