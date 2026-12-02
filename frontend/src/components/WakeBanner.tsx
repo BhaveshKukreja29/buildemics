@@ -42,12 +42,11 @@ export default function WakeBanner() {
               </p>
               {status !== "ready" && <p className="mt-0.5 text-xs text-ink/60">Usually takes about 30 seconds.</p>}
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-lavender">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-lilac to-spark transition-[width] ease-out"
-                  style={{
-                    width: status === "ready" ? "100%" : "90%",
-                    transitionDuration: status === "ready" ? "400ms" : "30s",
-                  }}
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-lilac to-spark"
+                  initial={{ width: "4%" }}
+                  animate={{ width: status === "ready" ? "100%" : "90%" }}
+                  transition={status === "ready" ? { duration: 0.4 } : { duration: 30, ease: "easeOut" }}
                 />
               </div>
             </div>
