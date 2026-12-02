@@ -8,6 +8,8 @@ type Options = { revalidate?: number; timeoutMs?: number };
 
 // Server-side fetch to the backend. Returns null instead of throwing so pages can fall back.
 async function get<T>(path: string, { revalidate = 60, timeoutMs = 45000 }: Options = {}): Promise<T | null> {
+  // No backend during `next build`. Pages that need data fill in on the first real request.
+  if (process.env.NEXT_PHASE === "phase-production-build") return null;
   try {
     const res = await fetch(`${API_URL}${path}`, {
       next: { revalidate },
