@@ -10,12 +10,7 @@ from app.schemas import LinkItem, ProfileContent, ProjectItem, ResearchItem
 log = logging.getLogger(__name__)
 
 # Tried in order. On rate limits, outages or bad output we move to the next one.
-MODELS = [
-    ("qwen/qwen3.8-27b", "strict"),
-    ("openai/gpt-oss-120b", "strict"),
-    ("openai/gpt-oss-20b", "strict"),
-    ("llama-3.3-70b-versatile", "json_object"),
-]
+MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 
 MAX_SOURCE_CHARS = 14000
 
@@ -113,23 +108,12 @@ def generate_profile(source: str) -> ProfileContent:
         },
     ]
 
-    for model, mode in MODELS:
-        if mode == "strict":
-            response_format = {
-                "type": "json_schema",
-                "json_schema": {"name": "student_profile", "strict": True, "schema": PROFILE_SCHEMA},
-            }
-        else:
-            response_format = {"type": "json_object"}
-            messages = messages[:1] + [
-                {
-                    "role": "user",
-                    "content": messages[1]["content"]
-                    + "\nUse exactly this JSON schema:\n"
-                    + json.dumps(PROFILE_SCHEMA),
-                }
-            ]
+    response_format = {
+        "type": "json_schema",
+        "json_schema": {"name": "student_profile", "strict": True, "schema": PROFILE_SCHEMA},
+    }
 
+    for model in MODELS:
         try:
             completion = client.chat.completions.create(
                 model=model,
