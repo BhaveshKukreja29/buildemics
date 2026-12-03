@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllProfiles, SITE_URL } from "@/lib/server";
 
-// Rebuilt every 10 minutes so new profiles show up without a redeploy.
-export const revalidate = 600;
+// Always built from live data so unpublished profiles drop out straight away.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const profiles = (await getAllProfiles()) ?? [];

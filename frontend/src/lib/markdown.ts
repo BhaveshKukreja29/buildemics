@@ -53,6 +53,6 @@ export const textResponse = (body: string, type = "text/plain") =>
   new Response(body, {
     headers: {
       "Content-Type": `${type}; charset=utf-8`,
-      "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+      "Cache-Control": "no-store",
     },
   });
