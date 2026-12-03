@@ -1,11 +1,11 @@
 "use client";
 
+import Link from 'next/link';
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import type { HideableField, MyProfile, User } from "@/lib/types";
 import { backendReady } from "@/lib/wake";
-import ConsentCard from "./dashboard/ConsentCard";
 import { Button, Card, ErrorText, inputClass, Toggle } from "./ui";
 import { refreshPublicPages } from "@/app/actions";
 
@@ -60,7 +60,21 @@ export default function Settings() {
         <p className="mt-1 text-sm text-ink/60">Changes here save straight away and apply to your public page.</p>
       </div>
 
-      <ConsentCard profile={profile} onChange={setProfile} />
+      <Card className="flex items-center justify-between gap-4">
+      <div>
+        <h2 className="font-semibold">Directory listing</h2>
+        <p className="mt-1 text-sm text-ink/60">
+          {profile.consent && profile.published
+            ? "Your card is public."
+            : profile.published
+              ? "Your card is hidden because consent is off."
+              : "Your card is not published."}
+        </p>
+      </div>
+      <Link href="/dashboard" className="text-sm font-medium whitespace-nowrap text-spark hover:underline">
+        Manage on your profile
+      </Link>
+    </Card>
 
       <Card>
         <h2 className="font-semibold">What people can see</h2>
@@ -78,24 +92,6 @@ export default function Settings() {
             </li>
           ))}
         </ul>
-      </Card>
-
-      <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="font-semibold">Directory listing</h2>
-          <p className="mt-1 text-sm text-ink/60">
-            {profile.published ? "Your card is published." : "Your card is not published."}
-          </p>
-        </div>
-        {profile.published && (
-          <Button
-            variant="secondary"
-            loading={busy === "publish"}
-            onClick={() => run("publish", () => api<MyProfile>("/me/publish", { method: "PUT", body: JSON.stringify({ value: false }) }))}
-          >
-            Unpublish
-          </Button>
-        )}
       </Card>
 
       <ErrorText>{error}</ErrorText>
