@@ -27,18 +27,3 @@ services:
       - key: COOKIE_SECURE
         value: "true"
 
-  - type: web
-    name: buildemics-web
-    runtime: node
-    rootDir: frontend
-    plan: free
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    envVars:
-      # Public URLs. Free services can't talk over Render's private network.
-      - key: API_URL
-        sync: false
-      - key: SITE_URL
-        sync: false
-      - key: NODE_VERSION
-        value: "24"

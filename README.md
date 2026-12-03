@@ -7,7 +7,7 @@ A public directory of Buildemics students. Students sign up, give consent, uploa
 - **Frontend:** Next.js 16, Tailwind CSS, Motion
 - **Backend:** FastAPI, SQLAlchemy, Postgres with pgvector
 - **AI:** Groq for profile cards, fastembed (`bge-small-en-v1.5`) for search
-- **Hosting:** Render for both services and the database
+- **Hosting:** Vercel for frontend and Render for API and the database
 
 ## How it works
 
@@ -63,4 +63,4 @@ Open http://localhost:3000. The frontend proxies `/api/*` to the backend on port
 
 ## Deploy
 
-`render.yaml` creates the database, API and web app on Render. Set `GROQ_API_KEY` and `ADMIN_EMAILS` on the API, and `API_URL` and `SITE_URL` on the web app.
+`render.yaml` creates the database and API on Render. Set `GROQ_API_KEY` and `ADMIN_EMAILS` on the API. The frontend deploys to Vercel from the `frontend/` directory with `API_URL` (the Render API URL) and `SITE_URL` (the Vercel URL) set as environment variables.
